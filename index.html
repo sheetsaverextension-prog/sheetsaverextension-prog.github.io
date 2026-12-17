@@ -3,46 +3,185 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sheet Saver – bookmarks in your own Google Sheet</title>
-  <meta name="description" content="Sheet Saver is a browser extension that saves pages, tabs and whole windows into collections stored in a Google Sheet in your own Google Drive.">
+  <title>Sheet Saver: bookmarks kept in your own Google Sheet</title>
+  <meta name="description" content="Sheet Saver is a free Chrome and Edge extension that saves pages, tabs and whole windows into colourful collections, stored as rows in a Google Sheet in your own Drive. No account, no server.">
+  <meta property="og:title" content="Sheet Saver: bookmarks kept in your own Google Sheet">
+  <meta property="og:description" content="Save pages, tabs and whole windows into collections. Every link is a row in a spreadsheet you own.">
+  <meta property="og:image" content="https://sheetsaverextension-prog.github.io/assets/img/og.png">
+  <meta name="theme-color" content="#4f5bd5">
   <link rel="icon" href="icon.png">
-  <style>
-    body { font: 17px/1.65 system-ui, sans-serif; max-width: 860px; margin: 40px auto; padding: 0 20px; color: #222; }
-    header { display: flex; align-items: center; gap: 16px; }
-    h1 { font-size: 30px; margin: 0; }
-    .lead { font-size: 19px; color: #444; }
-    img.shot { width: 100%; border: 1px solid #ddd; border-radius: 10px; margin: 18px 0; }
-    .buttons a { display: inline-block; margin: 6px 8px 6px 0; padding: 9px 18px; border-radius: 8px; background: #4f5bd5; color: #fff; text-decoration: none; font-weight: 600; }
-    .buttons a.alt { background: #eef0ff; color: #3f49b8; }
-    footer { margin: 40px 0; font-size: 14px; color: #666; }
-  </style>
+  <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-  <header><img src="icon.png" alt="" width="64" height="64"><h1>Sheet Saver</h1></header>
-  <p class="lead">Save pages, tabs and whole windows into collections. Your bookmarks live in a Google Sheet in <strong>your own</strong> Google Drive. There's no account with us and no server in between.</p>
-  <p class="buttons">
-    <a href="#install">Install</a>
-    <a class="alt" href="privacy.html">Privacy policy</a>
-  </p>
-  <img class="shot" src="screenshot.png" alt="Sheet Saver New Tab page with colored collections">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="icon.png" alt="" width="30" height="30">Sheet Saver</a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#data">Your data</a>
+      <a href="#new">What’s new</a>
+      <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/oojpbiecnkgfckjoapmnmimmedplmojk">Add to Chrome</a>
+    </nav>
+  </header>
 
-  <h2>What it does</h2>
-  <ul>
-    <li>Save the current tab, a link, every tab in a window, or a whole tab group, with tags and notes</li>
-    <li>Organise collections with colors and icons, spaces, drag and drop, a side panel and search</li>
-    <li>A 30-day Trash, a duplicate finder, and JSON backup and import (Toby import included)</li>
-    <li>Works on all your computers: the same Google account means the same spreadsheet</li>
-  </ul>
+  <main id="main">
+    <div class="hero">
+      <h1>Your bookmarks, kept in a spreadsheet you own.</h1>
+      <p class="lead">Sheet Saver turns your New Tab into colourful folders of saved pages. Every link you save is also a row in a Google Sheet in your own Drive, so you can open it, sort it, or keep it forever.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/oojpbiecnkgfckjoapmnmimmedplmojk">Add to Chrome, it’s free</a>
+        <a class="btn btn-quiet" href="privacy.html">Read the privacy policy</a>
+      </div>
+      <p class="fine">Works in Chrome and Microsoft Edge. No account with us and no server in between.</p>
 
-  <h2>Your data</h2>
-  <p>Sheet Saver uses Google's <code>drive.file</code> permission. It can only see the one spreadsheet it creates in your Drive, and none of your other files. You can open, edit or delete that spreadsheet at any time. See the <a href="privacy.html">privacy policy</a> for details.</p>
+      <figure class="stack">
+        <div class="shot"><img src="assets/img/newtab-light.webp" width="1600" height="1000" alt="The Sheet Saver New Tab page: collections such as Reading list, Trip to Kyoto and Recipes shown as coloured folders, with open tabs listed on the right."></div>
+        <div class="sheet" aria-label="The same links as rows in the Sheet Saver spreadsheet">
+          <div class="sheet-name">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2.5" fill="none" stroke="#4f5bd5" stroke-width="1.5"/><path d="M1.5 6h13M1.5 10.5h13M6 6v8.5" stroke="#4f5bd5" stroke-width="1.5"/></svg>
+            Sheet Saver <span>tab “Saved”</span>
+          </div>
+          <table class="cells">
+            <colgroup><col style="width:34px"><col class="hide-sm" style="width:22%"><col style="width:22%"><col><col class="hide-sm" style="width:28%"></colgroup>
+            <thead><tr><th></th><th class="hide-sm">B</th><th>E</th><th>F</th><th class="hide-sm">G</th></tr></thead>
+            <tbody>
+              <tr><th>1</th><td class="hide-sm">Saved At</td><td>Collection</td><td>Title</td><td class="hide-sm">URL</td></tr>
+              <tr><th>2</th><td class="hide-sm">2026-12-14 08:12</td><td>Reading list</td><td>How the brain forms habits</td><td class="url hide-sm">en.wikipedia.org/wiki/Habit</td></tr>
+              <tr><th>3</th><td class="hide-sm">2026-12-14 08:15</td><td>Reading list</td><td>The Feynman technique</td><td class="url hide-sm">fs.blog/feynman-technique</td></tr>
+              <tr><th>4</th><td class="hide-sm">2026-12-15 21:40</td><td>Trip to Kyoto</td><td>Fushimi Inari Taisha</td><td class="url hide-sm">japan-guide.com/e/e3915.html</td></tr>
+              <tr><th>5</th><td class="hide-sm">2026-12-15 21:43</td><td>Trip to Kyoto</td><td>JR Pass guide</td><td class="url hide-sm">japanrailpass.net/en</td></tr>
+              <tr><th>6</th><td class="hide-sm">2026-12-16 18:05</td><td>Recipes</td><td>Thai green curry</td><td class="url hide-sm">seriouseats.com/thai-green-curry</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption><strong>Folders on the front, rows underneath.</strong> The links on your New Tab are the same rows you see in the spreadsheet.</figcaption>
+      </figure>
+    </div>
 
-  <h2 id="install">Install</h2>
-  <p>Chrome Web Store: [CHROME WEB STORE LINK]<br>Microsoft Edge Add-ons: [EDGE ADD-ONS LINK]</p>
+    <section id="features" aria-labelledby="save-h">
+      <div class="split narrow-img">
+        <div class="shot tall"><img src="assets/img/popup.webp" width="560" height="972" alt="The save popup, showing the page title, one-click Recent destinations, collection, tags and note fields, and a Save all tabs and close button." loading="lazy"></div>
+        <div>
+          <div class="section-head">
+            <h2 id="save-h">Save from wherever you are</h2>
+            <p>One page, one link, every tab in the window, or a whole tab group.</p>
+          </div>
+          <ul class="points">
+            <li><strong>Save this tab</strong><p>Press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>, pick a collection, add tags or a note. <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> saves straight to your default collection.</p></li>
+            <li><strong>Recent destinations</strong><p>The places you saved to last appear as buttons in the popup. One click saves the page there.</p></li>
+            <li><strong>Save all tabs and close</strong><p><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> puts every tab in the window into a new “Session” collection, then closes them. Tabs are only closed after the save has gone through.</p></li>
+            <li><strong>A note from what you selected</strong><p>Highlight a sentence, right-click, and save the page with that text as its note.</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="org-h">
+      <div class="section-head">
+        <h2 id="org-h">Organise it the way you think</h2>
+        <p>Collections look like folders, each with its own colour and emoji. Spaces keep Work and Personal apart.</p>
+      </div>
+      <div class="split">
+        <div class="shot"><img src="assets/img/newtab-dark.webp" width="1600" height="1000" alt="The New Tab in dark mode with the Aa panel open, showing sliders for collection width and text size." loading="lazy"></div>
+        <ul class="points">
+          <li><strong>Colours and emoji</strong><p>Give each collection a folder colour and an icon from a grouped emoji picker.</p>
+            <ul class="swatches" aria-label="Some of the folder colours">
+              <li style="background:var(--blue)"></li><li style="background:var(--pink)"></li><li style="background:var(--yellow)"></li><li style="background:var(--green)"></li><li style="background:var(--purple)"></li><li style="background:#dff4f7"></li><li style="background:#eceef2"></li>
+            </ul></li>
+          <li><strong>Size it to your screen</strong><p>The Aa button sets how wide collections are and how large the text is. Long titles scroll into view when you hover them.</p></li>
+          <li><strong>Sort by website</strong><p>Keep links in the order you saved them, or group them by site inside each collection.</p></li>
+          <li><strong>Find things again</strong><p>Search as you type, use the side panel next to any page, or type <kbd>ss</kbd> and a space in the address bar.</p></li>
+          <li><strong>Undo, Trash and duplicates</strong><p>Deleted links wait in the Trash for 30 days, and a duplicate finder shows pages you saved twice.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="import-h">
+      <div class="split">
+        <div class="shot"><img src="assets/img/import.webp" width="1000" height="951" alt="Sheet Saver settings: Import browser bookmarks, and Import a bookmarks file or Raindrop export." loading="lazy"></div>
+        <div>
+          <div class="section-head">
+            <h2 id="import-h">Bring the bookmarks you already have</h2>
+            <p>Each folder becomes a collection. Pages you already saved are skipped.</p>
+          </div>
+          <ul class="points">
+            <li><strong>From this browser</strong><p>Copy your Chrome or Edge bookmarks in. The browser asks for permission first, and Sheet Saver hands the permission back as soon as it has read them. Your browser bookmarks are never changed.</p></li>
+            <li><strong>From a file</strong><p>A <code>bookmarks.html</code> export from any browser, Raindrop.io or Pocket, or a Raindrop CSV with its tags and notes.</p></li>
+            <li><strong>From Toby or a backup</strong><p>Import a Toby export, or a Sheet Saver JSON backup.</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="data" aria-labelledby="data-h">
+      <div class="section-head">
+        <h2 id="data-h">What Sheet Saver can see</h2>
+        <p>Sheet Saver has no servers, no analytics and no ads. It talks only to Google, to read and write your own spreadsheet. Here is every permission it uses, and why.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="perm">
+          <thead><tr><th scope="col">Permission</th><th scope="col">What it is used for</th></tr></thead>
+          <tbody>
+            <tr><td>Google Drive, <code>drive.file</code></td><td>Create and update the one spreadsheet called “Sheet Saver”. It cannot see any other file in your Drive.</td></tr>
+            <tr><td>Tabs and tab groups</td><td>Read the title and address of the tab or window you save, list your open tabs, and close tabs after “Save all tabs and close”.</td></tr>
+            <tr><td>Storage</td><td>Keep your settings and a copy of your links on your computer, so the New Tab opens instantly and works offline.</td></tr>
+            <tr><td>Bookmarks <span class="opt">asked first</span></td><td>Read your browser bookmarks once, only when you choose to import them. The permission is given back right after.</td></tr>
+            <tr><td>History <span class="opt">asked first</span></td><td>Show recently closed tabs and recent history in the History panel, so you can save them.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">The full details are in the <a href="privacy.html">privacy policy</a>.</p>
+    </section>
+
+    <section id="new" aria-labelledby="new-h">
+      <div class="section-head">
+        <h2 id="new-h">What’s new</h2>
+      </div>
+      <ol class="log">
+        <li><div class="ver">4.4<small>December 2026</small></div>
+          <ul>
+            <li>New folder look for collections, and a larger emoji picker grouped by topic.</li>
+            <li>The Aa button sets collection width and text size. Long titles scroll when you hover them.</li>
+            <li>Faster loading and a stricter security setup inside the extension.</li>
+          </ul></li>
+        <li><div class="ver">4.3<small>December 2026</small></div>
+          <ul>
+            <li>Save all tabs and close, with <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>.</li>
+            <li>Import <code>bookmarks.html</code> files and Raindrop CSV exports.</li>
+            <li>Sort links by website, and save selected text as a note.</li>
+          </ul></li>
+        <li><div class="ver">4.2<small>December 2026</small></div>
+          <ul>
+            <li>In Edge, the Google sign-in now renews itself in the background, so you are not asked to reconnect every hour.</li>
+            <li>Import your browser bookmarks.</li>
+            <li>Recent destinations in the save popup.</li>
+          </ul></li>
+      </ol>
+    </section>
+
+    <div class="install" id="install">
+      <div>
+        <h2>Add Sheet Saver to your browser</h2>
+        <p>Free. Sign in with your Google account and your spreadsheet is created for you.</p>
+        <p>Using Microsoft Edge? Install it from the Chrome Web Store. Edge will ask you to allow extensions from other stores.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/oojpbiecnkgfckjoapmnmimmedplmojk">Add to Chrome</a>
+        <a class="btn btn-quiet" href="privacy.html">Privacy policy</a>
+      </div>
+    </div>
+  </main>
 
   <footer>
-    Contact: sheetsaver.extension@gmail.com · <a href="https://buymeacoffee.com/yogokawaii">☕ Buy me a coffee</a><br>
-    Google Sheets™ and Google Drive™ are trademarks of Google LLC. Sheet Saver is not made by or affiliated with Google.
+    <div class="row">
+      <a href="mailto:sheetsaver.extension@gmail.com">sheetsaver.extension@gmail.com</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="https://buymeacoffee.com/yogokawaii">Buy me a coffee</a>
+    </div>
+    <p>Google Sheets™ and Google Drive™ are trademarks of Google LLC. Sheet Saver is not made by or affiliated with Google.</p>
   </footer>
+</div>
 </body>
 </html>
