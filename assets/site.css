@@ -102,7 +102,8 @@ ul.points li strong { display: block; font-weight: 600; color: var(--ink); margi
 
 /* folder-tab colour row (decorates nothing: it is the real list of collection colours) */
 .swatches { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
-.swatches li { width: 34px; height: 22px; border-radius: 6px 6px 0 0; border: 1px solid rgba(0,0,0,.08); border-bottom: 0; }
+.swatches { gap: 6px; }
+.swatches li { width: 26px; height: 18px; border-radius: 5px 5px 0 0; background: color-mix(in srgb, var(--c) 30%, white); border: 1px solid color-mix(in srgb, var(--c) 55%, white); border-bottom: 0; }
 
 /* permissions table */
 .table-wrap { overflow-x: auto; border: 1px solid var(--grid-strong); border-radius: 12px; background: var(--sheet); }
